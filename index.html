@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f2e7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Бабушкино утро">
+  <meta name="description" content="Пожелание от Никиты, магнитные бури, гороскоп и лунный календарь.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Бабушкино утро</title>
+  <script defer src="./vendor/astronomy.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-home" viewBox="0 0 32 32"><path d="M4.5 15 16 5l11.5 10M8 13v13h16V13M13 26v-8h6v8"/></symbol>
+    <symbol id="icon-storm" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M7 25l3-3M22 10l3-3"/></symbol>
+    <symbol id="icon-stars" viewBox="0 0 32 32"><path d="M15 4c.8 7.3 3.7 10.2 11 11-7.3.8-10.2 3.7-11 11-.8-7.3-3.7-10.2-11-11 7.3-.8 10.2-3.7 11-11ZM26 3v6m-3-3h6m-4 17v6m-3-3h6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 32 32"><path d="m13 8 8 8-8 8"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="brand"><span class="brand-flower" aria-hidden="true">🌷</span> Бабушкино утро</div>
+    <time id="short-date"></time>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="greeting">
+      <img class="illustration morning" src="./assets/morning.jpg" alt="Акварель. Чашка чая, цветы и солнечное окно." width="1080" height="720">
+      <div class="greeting-block">
+        <time id="full-date"></time>
+        <h1 id="greeting" tabindex="-1">Бабушкино утро</h1>
+      </div>
+      <article class="card wish">
+        <h2 class="small-header"><span aria-hidden="true">♡</span> <span class="heading-copy" id="wish-heading">Пожелание от Никиты</span></h2>
+        <p id="wish"></p>
+        <p class="signature" id="signature"></p>
+      </article>
+      <div class="teasers">
+        <a class="card teaser missing" id="storm-teaser" href="#storms">
+          <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#icon-storm"/></svg></span>
+          <div><h2 id="storm-summary-heading">Магнитные бури</h2><p id="storm-summary" aria-live="polite">Загружаем прогноз…</p></div>
+          <svg class="icon arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="card teaser lavender" href="#horoscope">
+          <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#icon-stars"/></svg></span>
+          <div><h2 id="zodiac-card-title">Гороскоп для Близнецов</h2><p id="horoscope-summary"></p></div>
+          <svg class="icon arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+      </div>
+      <article class="card thought">
+        <h2 class="small-header"><span aria-hidden="true">✦</span> Мысль дня</h2>
+        <p id="thought"></p>
+      </article>
+    </section>
+
+    <section id="storms" aria-labelledby="storms-title" hidden>
+      <div class="section-title storm-title">
+        <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#icon-storm"/></svg></span>
+        <h1 id="storms-title" tabindex="-1">Магнитные бури</h1>
+        <p>Прогноз по красноярскому времени</p>
+      </div>
+      <article class="card" id="today-storm">
+        <h2>Сегодня</h2>
+        <p class="status-text" id="weather-status" role="status">Загружаем данные NOAA…</p>
+        <div class="numbers" id="storm-numbers">
+          <div><span>Kp по наблюдениям</span><strong id="measured">—</strong><small id="measured-at"></small></div>
+          <div id="storm-prediction"><span id="predicted-heading">Максимум Kp по прогнозу</span><strong id="predicted">—</strong></div>
+        </div>
+        <div class="special-message" id="today-special" hidden></div>
+        <p id="weather-label" class="weather-label"></p>
+        <ol class="kp-scale" id="kp-scale" aria-label="Шкала Kp от 0 до 9"></ol>
+        <p id="kp-explanation">Индекс Kp показывает, насколько сильно меняется магнитное поле Земли. Ноль — самая спокойная обстановка. Магнитная буря начинается с Kp 5.</p>
+        <a class="source" href="https://www.swpc.noaa.gov/">Данные NOAA SWPC</a>
+        <p class="gentle" id="weather-note" hidden></p>
+        <p class="muted" id="weather-times"></p>
+      </article>
+      <article class="card">
+        <h2>Прогноз на три дня</h2>
+        <p class="muted">Максимум среди доступных трёхчасовых прогнозов. Для первого и последнего дня могут быть доступны только отдельные часы. Если краткосрочного прогноза нет, показываем предварительный прогноз NOAA по дате UTC.</p>
+        <div id="short-forecast"></div>
+      </article>
+      <article class="card calendar-card">
+        <h2>Календарь на 27 дней</h2>
+        <p>Выбери день, чтобы посмотреть прогноз.</p>
+        <p class="muted">На ближайшие три дня показан краткосрочный прогноз, где он доступен. Предварительный прогноз NOAA может измениться. Он дан по датам UTC, без разбивки на часы.</p>
+        <ul class="legend">
+          <li><i class="dot calm"></i>Спокойно</li><li><i class="dot raised"></i>Повышенная активность</li>
+          <li><i class="dot storm"></i>Активная магнитосфера</li><li><i class="dot missing"></i>Нет данных</li>
+        </ul>
+        <div id="calendar"></div>
+        <div class="calendar-detail" id="calendar-detail" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section id="horoscope" aria-labelledby="horoscope-title" hidden>
+      <img class="illustration stars" src="./assets/stars.jpg" alt="Акварель. Золотой месяц и созвездия на нежном небе." width="1080" height="720">
+      <div class="section-title">
+        <h1 id="horoscope-title" tabindex="-1"><span aria-hidden="true">✧</span> Твой гороскоп</h1>
+        <p class="zodiac"><span aria-hidden="true" id="zodiac-symbol"></span> <span id="zodiac"></span></p>
+      </div>
+      <article class="card horoscope-card">
+        <h2>Как сложится день</h2>
+        <p id="reading-general"></p>
+        <h2>Семья и близкие</h2>
+        <p id="reading-family"></p>
+        <h2>Самочувствие и настроение</h2>
+        <p id="reading-mood"></p>
+        <h2>Совет дня</h2>
+        <p id="reading-advice"></p>
+        <p class="muted entertainment">Гороскоп носит развлекательный характер.</p>
+      </article>
+      <article class="card moon-card">
+        <h2>Лунный календарь</h2>
+        <div class="moon-row">
+          <svg id="moon-picture" class="moon-picture" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><radialGradient id="moon-light"><stop stop-color="#fff5c8"/><stop offset="1" stop-color="#e4bc70"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="44" fill="#53485d"/>
+            <path id="moon-lit" fill="url(#moon-light)"/>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#dac6ae" stroke-width="2"/>
+          </svg>
+          <div><h3 id="moon-phase">Рассчитываем фазу Луны…</h3><p id="moon-illumination"></p><p id="moon-direction"></p></div>
+        </div>
+        <dl class="moon-dates">
+          <div><dt>Ближайшее полнолуние</dt><dd id="full-moon"></dd></div>
+          <div><dt>Ближайшее новолуние</dt><dd id="new-moon"></dd></div>
+        </dl>
+      </article>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Основные разделы">
+    <div class="nav-inner">
+      <a href="#home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Главная</span></a>
+      <a href="#storms"><svg class="icon" aria-hidden="true"><use href="#icon-storm"/></svg><span>Бури</span></a>
+      <a href="#horoscope"><svg class="icon" aria-hidden="true"><use href="#icon-stars"/></svg><span>Гороскоп</span></a>
+    </div>
+  </nav>
+  <noscript><p>Для работы приложения включи JavaScript в браузере.</p></noscript>
+</body>
+</html>
